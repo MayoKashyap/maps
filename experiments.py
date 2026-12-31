@@ -125,7 +125,17 @@ MEDIAN = dict(MEAN, loss="absolute_error")
 LATS = ["origin_lat", "dest_lat"]
 
 HOME = BASE + ["towards_home"]
+REGION = HOME + ["region_usual"]
+FAST = dict(MEDIAN, learning_rate=0.08, max_iter=100)
 PLANS = {
+    "size": [
+        ("16 leaves, fast (control)", REGION, dict(FAST, max_leaf_nodes=16)),
+        ("32 leaves, fast", REGION, dict(FAST, max_leaf_nodes=32)),
+        ("64 leaves, fast", REGION, dict(FAST, max_leaf_nodes=64)),
+        ("32 leaves, fast + budget", REGION + ["budget"], dict(FAST, max_leaf_nodes=32)),
+        ("32 leaves, fast + holiday", REGION + ["holiday"], dict(FAST, max_leaf_nodes=32)),
+        ("32 leaves, fast, without region", HOME, dict(FAST, max_leaf_nodes=32)),
+    ],
     "median-1": [
         ("median, home", HOME, MEDIAN),
         ("median, home + region's usual", HOME + ["region_usual"], MEDIAN),

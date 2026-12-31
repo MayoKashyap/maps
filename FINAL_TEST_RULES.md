@@ -21,3 +21,4 @@ in the US data, 2023 to early 2026.
 **Known limits:** all flights touch Australia; 30 airlines are from Asia Pacific and 2 from
 Africa; most distances are approximate. A pass would not prove it works in Europe, the Middle
 East or Latin America.
+model.joblib SHA-256, recorded before the final test: 6144b7d746b2de8ba69e0838a66853a3a93292d8f8c367575240c89b038848a9
