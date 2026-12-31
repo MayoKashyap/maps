@@ -1,0 +1,43 @@
+region,period,market,load_factor_pct,source_url
+World,2023,total,82.3,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+Africa,2023,total,72.8,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+Asia Pacific,2023,total,80.3,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+Europe,2023,total,84.4,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+Latin America,2023,total,83.2,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+Middle East,2023,total,80.0,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+North America,2023,total,84.4,https://www.iata.org/en/iata-repository/publications/economic-reports/air-passenger-market-analysis-december-2023/
+World,2023,international,82.8,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+Africa,2023,international,71.9,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+Asia Pacific,2023,international,83.1,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+Europe,2023,international,83.8,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+Latin America,2023,international,84.7,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+Middle East,2023,international,80.1,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+North America,2023,international,84.6,https://www.iata.org/en/pressroom/2024-releases/2024-01-31-02/
+World,2024,total,83.5,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Africa,2024,total,74.9,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Asia Pacific,2024,total,83.4,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Europe,2024,total,84.8,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Latin America,2024,total,83.7,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Middle East,2024,total,80.8,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+North America,2024,total,84.3,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+World,2024,international,83.2,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Africa,2024,international,74.5,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Asia Pacific,2024,international,83.8,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Europe,2024,international,84.1,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Latin America,2024,international,84.8,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+Middle East,2024,international,80.8,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+North America,2024,international,84.2,https://www.iata.org/en/pressroom/2025-releases/2025-01-30-01/
+World,2025,total,83.6,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Africa,2025,total,75.3,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Asia Pacific,2025,total,84.2,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Europe,2025,total,84.8,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Latin America,2025,total,83.4,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Middle East,2025,total,81.5,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+North America,2025,total,82.9,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+World,2025,international,83.5,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Africa,2025,international,74.9,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Asia Pacific,2025,international,84.4,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Europe,2025,international,84.1,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Latin America,2025,international,83.6,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+Middle East,2025,international,81.6,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/
+North America,2025,international,83.9,https://www.iata.org/en/pressroom/2026-releases/2026-01-29-02/

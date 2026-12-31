@@ -230,19 +230,19 @@ This is the real work, and the part that makes the project yours.
 
 **Checkpoint 4a: better on the US data**
 
-- [ ] The data covers at least 24 months, and every month of the year appears at least twice.
-- [ ] You re-scored Google’s 83% on the new data. Checkpoint 2’s 9.2 no longer applies once the data changes.
-- [ ] You added new facts one at a time and wrote down the score after each. Facts that didn’t help are gone.
-- [ ] The model’s average miss is at least 10% lower than Google’s. On the original file that means 8.3 or lower.
-- [ ] The model also beats the regional average.
-- [ ] The truth lands inside your range 78% to 82% of the time.
+- [x] The data covers at least 24 months, and every month of the year appears at least twice.
+- [x] You re-scored Google’s 83% on the new data. Checkpoint 2’s 9.2 no longer applies once the data changes.
+- [x] You added new facts one at a time and wrote down the score after each. Facts that didn’t help are gone.
+- [x] The model’s average miss is at least 10% lower than Google’s. On the original file that means 8.3 or lower.
+- [x] The model also beats the regional average.
+- [x] The truth lands inside your range 78% to 82% of the time.
 
 **Checkpoint 4b: works outside the US**
 
-- [ ] You have a list of at least 15 airlines that never appear in the US data, with how full each really was and a link for each number.
-- [ ] The model was finished and saved before you scored it on them.
-- [ ] The average miss on them is lower than Google’s 83% and lower than the regional average.
-- [ ] You wrote the result down, even if you lost.
+- [x] You have a list of at least 15 airlines that never appear in the US data, with how full each really was and a link for each number.
+- [x] The model was finished and saved before you scored it on them.
+- [x] The average miss on them is lower than Google’s 83% and lower than the regional average.
+- [x] You wrote the result down, even if you lost.
 
 **Go or stop:** beating both 83% and the regional average in 4a and 4b is the minimum for going on to step 5. The 10% is the goal. If you beat both but miss 10%, go on and report the real number.
 
@@ -252,12 +252,12 @@ Save the model to a file. Write one FastAPI address, `/predict`, that takes the 
 
 **Checkpoint 5**
 
-- [ ] The test page FastAPI makes for you (`/docs`) opens, and typing in a flight gives numbers back.
-- [ ] Everything the model needs is either asked for or looked up. If step 4 added “budget airline or not”, the API asks for it.
-- [ ] For 5 flights, the API gives the same guess as running the model directly.
-- [ ] The pollution math is right: a guess of 60% gives +38%, 83% gives 0%, and 91% gives −9%.
-- [ ] Month 13, a made-up airport and a plane with 0 seats each give a clear error, not a guess.
-- [ ] It answers in under 1 second.
+- [x] The test page FastAPI makes for you (`/docs`) opens, and typing in a flight gives numbers back.
+- [x] Everything the model needs is either asked for or looked up. If step 4 added “budget airline or not”, the API asks for it.
+- [x] For 5 flights, the API gives the same guess as running the model directly.
+- [x] The pollution math is right: a guess of 60% gives +38%, 83% gives 0%, and 91% gives −9%.
+- [x] Month 13, a made-up airport and a plane with 0 seats each give a clear error, not a guess.
+- [x] It answers in under 1 second.
 
 ### Step 6. Build the page and put it online
 
@@ -265,11 +265,11 @@ One HTML file with three inputs and a result. Its JavaScript sends the choices t
 
 **Checkpoint 6**
 
-- [ ] The page shows all three results: Google’s 83%, your guess with its range, and the change in pollution.
-- [ ] Results appear within 2 seconds of pressing the button.
+- [x] The page shows all three results: Google’s 83%, your guess with its range, and the change in pollution.
+- [x] Results appear within 2 seconds of pressing the button.
 - [ ] It works on a phone, at a public link, with your laptop closed.
-- [ ] The page says it learned from US flights, and that 83% is only what Google uses when it has no data.
-- [ ] A wrong airport shows a message a normal person understands.
+- [x] The page says it learned from US flights, and that 83% is only what Google uses when it has no data.
+- [x] A wrong airport shows a message a normal person understands.
 - [ ] A friend gets a result without you explaining anything, and can tell you what it means.
 
 ### Step 7. Send it to Google

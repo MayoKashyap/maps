@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>How full is your plane?</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f7f4; --card:#fff; --ink:#18211d; --soft:#5a665f; --line:#d5dbd6; --main:#0b6b4f; --on-main:#fff; --band:#a9d5c4; --bad:#a3301c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121815; --card:#1b2420; --ink:#e9efeb; --soft:#a5b2ab; --line:#37443d; --main:#5cc9a2; --on-main:#0c1a14; --band:#2c5f4d; --bad:#ff9d8a; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.5 system-ui,sans-serif; }
+  main { max-width:660px; margin:0 auto; padding:32px 18px 56px; }
+  h1 { font-size:2rem; line-height:1.15; margin:0 0 10px; }
+  h2 { font-size:1.1rem; margin:0 0 6px; }
+  p { margin:0 0 14px; } .soft { color:var(--soft); font-size:.94rem; }
+  form, section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-top:22px; }
+  form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  label { display:block; font-weight:600; font-size:.94rem; min-width:0; } .wide { grid-column:1/-1; }
+  input, select, button { width:100%; font:inherit; min-height:48px; padding:10px 12px; border-radius:8px; border:1px solid var(--soft); background:var(--bg); color:var(--ink); margin-top:5px; }
+  button { background:var(--main); color:var(--on-main); border:0; font-weight:700; cursor:pointer; }
+  :focus-visible { outline:3px solid var(--main); outline-offset:2px; }
+  #error { color:var(--bad); font-weight:600; margin:18px 0 0; }
+  .numbers { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:12px 0 18px; }
+  .big { font-size:2.5rem; font-weight:750; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .bar { position:relative; height:26px; margin:8px 0 4px; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+  .bar i { position:absolute; top:0; bottom:0; } #band { background:var(--band); } #ours { width:4px; background:var(--main); } #google { width:0; border-left:3px dashed var(--ink); }
+  .ends { display:flex; justify-content:space-between; }
+  @media (max-width:480px) { form { grid-template-columns:1fr; } h1 { font-size:1.65rem; } .big { font-size:2.1rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>How full is your plane?</h1>
+  <p>A full plane splits its pollution between more people. When Google Flights has no data on how full a flight is, it assumes 83%. This page makes a different guess from the route, month and plane.</p>
+
+  <form id="form">
+    <label>From<input id="origin" list="airports" placeholder="Airport or code, like JFK" autocomplete="off" required></label>
+    <label>To<input id="destination" list="airports" placeholder="Airport or code, like LHR" autocomplete="off" required></label>
+    <label>Month<select id="month"></select></label>
+    <label>Plane size<select id="seats">
+      <option value="70">Small regional jet (70 seats)</option>
+      <option value="120">Small jet (120 seats)</option>
+      <option value="175" selected>Standard jet, like a 737 or A320 (175)</option>
+      <option value="215">Long single-aisle jet (215)</option>
+      <option value="290">Two-aisle jet, like a 787 (290)</option>
+      <option value="360">Large two-aisle jet, like a 777 (360)</option>
+      <option value="490">Double-decker A380 (490)</option>
+    </select></label>
+    <label class="wide">Airline’s home country<select id="country" required><option value="">Choose a country</option></select></label>
+    <button class="wide" id="go">Guess how full it is</button>
+  </form>
+  <datalist id="airports"></datalist>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="result" aria-live="polite" hidden>
+    <h2 id="route"></h2>
+    <div class="numbers">
+      <div><div class="soft">Google, when it has no data</div><div class="big">83%</div></div>
+      <div><div class="soft">Our guess</div><div class="big" id="guess"></div></div>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="band"></i><i id="ours"></i><i id="google"></i></div>
+    <div class="ends soft"><span>Empty</span><span>Dashed line: Google’s 83%</span><span>Full</span></div>
+    <p id="range" style="margin-top:14px"></p>
+    <h2>Pollution per passenger</h2>
+    <p id="pollution"></p>
+    <p class="soft" id="outside" hidden><strong>Be extra careful with this one.</strong> This flight doesn’t touch the US, and the model learned only from flights that do. In a test on flights to and from Australia, the true number fell inside the range about 7 times in 10.</p>
+  </section>
+
+  <section>
+    <h2>How far to trust this</h2>
+    <p class="soft">The model learned from US government data on flights within, to and from the US, from 2023 to 2025. On airlines it had never seen, its guess was off by 8.3 points on average, against 9.2 for a flat 83%. On 30 airlines flying to and from Australia it was off by 11.4 points against 11.9, a gap small enough to be luck.</p>
+    <p class="soft" style="margin:0">Google only uses 83% when it has no data. For flights that touch the US it usually has real numbers, which beat any guess, and we can’t tell what it used for your flight. The guess is for a typical flight that month, not your exact one, and it ignores the share of pollution given to cargo.</p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+months.forEach((name, i) => $("month").add(new Option(name, i + 1)));
+$("month").value = new Date().getMonth() + 1;
+
+const placesReady = fetch("/places").then(r => r.json()).then(places => {
+  const list = document.createDocumentFragment();
+  for (const [code, a] of Object.entries(places.airports)) list.append(new Option("", `${code} – ${a[1] || a[0]}, ${a[0]}`));
+  $("airports").append(list);
+  Object.entries(places.countries).sort((a, b) => a[1][0].localeCompare(b[1][0]))
+    .forEach(([code, c]) => $("country").add(new Option(c[0], code)));
+}).catch(() => showError("The list of airports didn’t load. Refresh the page to try again."));
+
+// "JFK – New York, ..." becomes "JFK"; anything else is sent as typed.
+const codeOf = text => (text.trim().match(/^([A-Za-z0-9]{3})(\s*–.*)?$/) || [, text.trim().slice(0, 40)])[1];
+function showError(message) { $("error").textContent = message; $("error").hidden = false; $("result").hidden = true; }
+
+$("form").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("error").hidden = true; $("go").disabled = true; $("go").textContent = "Guessing…";
+  try {
+    const query = new URLSearchParams({ origin: codeOf($("origin").value), destination: codeOf($("destination").value),
+      month: $("month").value, seats: $("seats").value, airline_country: $("country").value });
+    const reply = await fetch("/predict?" + query);
+    const r = await reply.json();
+    if (!reply.ok) return showError(typeof r.detail === "string" ? r.detail : "Something in the form is missing. Check each box and try again.");
+    const whole = x => Math.round(x), change = whole(r.pollution_change_percent);
+    $("route").textContent = r.route;
+    $("guess").textContent = whole(r.guess_percent) + "%";
+    $("range").textContent = `Probably between ${whole(r.low_percent)}% and ${whole(r.high_percent)}% full.`;
+    $("band").style.left = r.low_percent + "%"; $("band").style.width = (r.high_percent - r.low_percent) + "%";
+    $("ours").style.left = `calc(${r.guess_percent}% - 2px)`; $("google").style.left = "83%";
+    $("pollution").textContent = change === 0 ? "About the same as with Google’s 83%."
+      : `About ${Math.abs(change)}% ${change > 0 ? "higher" : "lower"} for each passenger than with Google’s 83%, because the plane is probably ${change > 0 ? "emptier" : "fuller"}.`;
+    $("outside").hidden = r.touches_us;
+    $("result").hidden = false; $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch { showError("We couldn’t reach the server. Check your connection and try again."); }
+  finally { $("go").disabled = false; $("go").textContent = "Guess how full it is"; }
+});
+</script>
+</body>
+</html>

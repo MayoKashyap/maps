@@ -1,0 +1,41 @@
+THE REAL TEST
+Model: 6144b7d746b2de8ba69e0838a66853a3a93292d8f8c367575240c89b038848a9
+In the file: 32 airlines, 2,336 rows
+After the rules: 30 airlines, 2,134 rows
+FINAL SCORE                        ours 11.37   83% 11.92   region 12.13   (30 airlines)
+PASS
+without related airlines           ours 11.79   83% 12.87   region 13.18   (28 airlines)
+well-known distances only          ours 22.45   83% 21.74   region 22.68   (8 airlines)
+Truth inside our range: 70.7%
+Beats 83% on 20 and region on 24 of 30 airlines
+                    airline  truth  our guess  miss ours  miss 83%  miss region
+Air Caledonie International  0.690      0.781     11.461    15.311       15.795
+              Air Mauritius  0.816      0.654     17.986    11.079       13.787
+                Air Niugini  0.554      0.794     23.994    27.570       28.365
+                Air Vanuatu  0.570      0.839     26.803    25.950       26.190
+             AirAsia Berhad  0.747      0.826     12.176    12.635       13.151
+                  AirAsia X  0.656      0.780     15.160    18.954       19.480
+             Bamboo Airways  0.838      0.817      7.488     7.081        7.080
+        Batik Air Indonesia  0.693      0.825     13.678    14.005       14.574
+   Beijing Capital Airlines  0.665      0.832     18.374    18.458       19.013
+           Cebu Pacific Air  0.674      0.762     10.928    16.268       16.952
+         Citilink Indonesia  0.471      0.822     35.110    35.908       36.583
+           Garuda Indonesia  0.736      0.799     11.203    13.086       13.386
+          Indonesia AirAsia  0.763      0.826      8.744     9.769       10.370
+                Juneyao Air  0.758      0.827     10.724    10.521       11.032
+          Malaysia Airlines  0.823      0.781      7.311     7.489        7.534
+                Malindo Air  0.757      0.834      9.684    10.017       10.272
+             Nauru Airlines  0.436      0.831     39.538    39.403       40.246
+      Royal Brunei Airlines  0.562      0.803     25.513    27.502       28.141
+                      Scoot  0.889      0.786     10.730     7.689        7.315
+           Solomon Airlines  0.576      0.821     24.512    25.378       26.127
+      South African Airways  0.763      0.697      9.727    10.175        8.817
+         SriLankan Airlines  0.864      0.833      8.418     8.961        8.863
+                  T'way Air  0.860      0.839      5.410     5.941        5.727
+             Thai AirAsia X  0.521      0.813     30.175    31.800       32.066
+ Thai Airways International  0.774      0.805     10.594    11.696       12.022
+           Tianjin Airlines  0.673      0.830     17.052    16.824       17.343
+                  TransNusa  0.584      0.844     26.758    26.358       27.515
+                Vietjet Air  0.700      0.793     13.415    15.895       16.443
+           Vietnam Airlines  0.831      0.814      6.479     6.477        6.489
+           Virgin Australia  0.813      0.836      9.151     8.444        8.395
