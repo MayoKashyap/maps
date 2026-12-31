@@ -28,5 +28,8 @@ Each score is the mean of 3 shuffles. Lower is better. Luck alone moves a score 
 8.86 against 8.91 without it, and 8.83 against 8.74 once "towards home" was in), and "leaving the US",
 which means nothing for flights elsewhere.
 
+Over 10 shuffles instead of 3, the chosen setup scores 8.30 (9.7% better than Google), so treat
+the 10% goal as "about met", not proven.
+
 About 25 setups were tried on the same airlines, so 8.27 is probably slightly flattering.
 Re-run with `.venv/bin/python experiments.py` (add a group name to run only part of it).

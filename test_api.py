@@ -37,7 +37,12 @@ for f in flights:
           f"distance {f.distance:.0f} vs {reply.json()['distance_miles']} miles")
     assert abs(100 * direct - api) < 0.06
 
-for name, bad in [("month 13", dict(month=13)), ("made-up airport", dict(origin="QQQ")), ("0 seats", dict(seats=0)),
+san_juan = ask(origin="JFK", destination="SJU", airline_country="US").json()
+print("Puerto Rico counts as the US:", san_juan["domestic"] and san_juan["touches_us"])
+assert san_juan["domestic"] and san_juan["touches_us"]
+assert ask(airline_country="gb ").status_code == 200
+
+for name, bad in [("old and new code", dict(origin="PBI", destination="DJT")), ("month 13", dict(month=13)), ("made-up airport", dict(origin="QQQ")), ("0 seats", dict(seats=0)),
                   ("same airport", dict(destination="JFK")), ("unknown country", dict(airline_country="ZZ"))]:
     reply = ask(**bad)
     print(f"{name}: {reply.status_code} {reply.json()['detail']}")

@@ -56,7 +56,7 @@ def predict(
     destination: str = Query(max_length=40, description="Airport you land at, e.g. LHR"),
     month: int = Query(description="1 to 12"),
     seats: int = Query(description="Seats on the plane"),
-    airline_country: str = Query(max_length=2, description="2-letter code of the airline's home country, e.g. GB"),
+    airline_country: str = Query(max_length=40, description="2-letter code of the airline's home country, e.g. GB"),
 ):
     if not 1 <= month <= 12:
         raise HTTPException(422, "The month must be between 1 and 12.")
@@ -71,6 +71,8 @@ def predict(
         raise HTTPException(422, "Pick the airline's home country from the list.")
 
     distance = miles_between(start, end)
+    if distance < 1:  # one airport can have an old and a new code
+        raise HTTPException(422, "Those two codes are the same airport. Pick two different airports.")
     domestic = int(start[2] == end[2])
     towards_home = int(end[2] == home) - int(start[2] == home)
     guess, low, high = predict_fullness(distance, seats, month, domestic, towards_home, COUNTRIES[home][1])

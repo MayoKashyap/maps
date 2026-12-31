@@ -27,6 +27,9 @@ BUDGET = set("07Q 4Y 7C BF DE DM F9 G4 H8 IZ JQ LJ MX N0 N3 NK NOS P5 Q6 RV SY T
 
 # Codes that belong to one airline brand. They are hidden together in testing, so the
 # model never trains on, say, LATAM Peru while being tested on LATAM Chile.
+# Known gap, found after the model was locked: LATAM Colombia (4C) and Contour (LF) belong
+# here too. An independent check found it changes the score by only 0.01, so the list was
+# left as it was when the model took its one-time final test.
 FAMILY_CODES = {
     "Porter": "PD P3", "Norse": "N0 Z0", "LATAM": "LA LP XL JJ", "Avianca": "AV 2K TA LR GU",
     "Volaris": "Y4 Q6 N3", "Aeromexico": "AM 5D", "Air Canada": "AC RV QK", "WestJet": "WS WO",

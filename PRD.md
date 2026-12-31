@@ -212,7 +212,7 @@ Score everything on the 93 airlines from checkpoint 2.
 - [x] No airline is ever in both the training part and the test part. Have the code check this and print the result.
 - [x] The straight line misses by about 8.9 points.
 - [x] The tree model misses by about 8.7 points. Anything from 8.5 to 8.9 is fine.
-- [x] The tree model beats 83% on more than half of the 93 airlines. It should be around 60 to 70.
+- [x] The tree model beats 83% on more than half of the 93 airlines. It should be around 60 to 70. *(58 when airlines are grouped by name, 61 when grouped by code; 58 to 62 across shuffles.)*
 - [ ] Now cheat on purpose: split the rows at random instead. The score improves to about 7.9. You can explain why that number is fake.
 
 **If it’s off:** a score below 8.3 this early is a warning, not good news. The model is probably seeing the airline it is being tested on, or the answer itself (passengers) is one of its inputs.
@@ -233,7 +233,7 @@ This is the real work, and the part that makes the project yours.
 - [x] The data covers at least 24 months, and every month of the year appears at least twice.
 - [x] You re-scored Google’s 83% on the new data. Checkpoint 2’s 9.2 no longer applies once the data changes.
 - [x] You added new facts one at a time and wrote down the score after each. Facts that didn’t help are gone.
-- [x] The model’s average miss is at least 10% lower than Google’s. On the original file that means 8.3 or lower.
+- [ ] The model’s average miss is at least 10% lower than Google’s. On the original file that means 8.3 or lower. *(Not proven: 10.0% over 3 shuffles, 9.7% over 10. Go or stop allows moving on.)*
 - [x] The model also beats the regional average.
 - [x] The truth lands inside your range 78% to 82% of the time.
 

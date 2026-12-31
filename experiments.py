@@ -128,6 +128,14 @@ HOME = BASE + ["towards_home"]
 REGION = HOME + ["region_usual"]
 FAST = dict(MEDIAN, learning_rate=0.08, max_iter=100)
 PLANS = {
+    "one-at-a-time": [
+        ("small median trees", BASE, MEDIAN),
+        ("  + budget", BASE + ["budget"], MEDIAN),
+        ("  + holiday", BASE + ["holiday"], MEDIAN),
+        ("  + region's usual fullness", BASE + ["region_usual"], MEDIAN),
+        ("  + region label", BASE + ["region_code"], MEDIAN),
+        ("  + leaving the US", BASE + ["leaving_us"], MEDIAN),
+    ],
     "size": [
         ("16 leaves, fast (control)", REGION, dict(FAST, max_leaf_nodes=16)),
         ("32 leaves, fast", REGION, dict(FAST, max_leaf_nodes=32)),

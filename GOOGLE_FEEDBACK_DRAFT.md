@@ -10,6 +10,7 @@ Form: https://support.google.com/travel/contact/tim (linked from the Contact sec
 > points. On 30 carriers in Australian BITRE data that never appear in T-100, it fell from 11.92 to 11.37, but
 > that gap is within the range of luck. IATA regional averages did no better than 83% in either test.
 >
-> BITRE publishes passengers and seats by airline, so it may be worth adding as a Tier 1 source.
+> BITRE publishes passengers and seats by airline, so it may be worth adding as a Tier 1 source
+> for any of these carriers that ch-aviation does not already cover.
 >
 > Code and limits: https://github.com/MayoKashyap/maps

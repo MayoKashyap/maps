@@ -8,13 +8,15 @@ This project tries to guess better for airlines the model has never seen.
 | 100 airlines on US routes, each hidden while tested | 9.19 | 9.20 | **8.27** |
 | 30 airlines on Australian routes, scored once | 11.92 | 12.13 | **11.37** |
 
-The first gain (10%) is steady when the airlines are randomly re-picked. **The second could be luck:**
+The first gain is about 10%, and it stays positive when the airlines are randomly re-picked. Whether it reaches
+the 10% goal is not proven: it was 10.0% over the 3 shuffles used here, 9.7% (a miss of 8.30) over 10. **The second could be luck:**
 its 95% range runs from 0.46 points worse than 83% to 1.71 points better.
 
 ## What doesn't work
 
-- **The evidence is weakest where it matters most.** Google already uses the same US data, so its 83%
-  mostly applies to flights elsewhere. The only test there covers Australian routes, with 28 of the 30
+- **The evidence is weakest where it matters most.** Google already uses the same US data, plus a paid source
+  (ch-aviation) for other airlines. Its 83% applies to whatever is left, which may differ from both tests. The only
+  test outside the US covers Australian routes, with 28 of the 30
   airlines from Asia Pacific.
 - **The range is too narrow outside the US.** It should hold the truth 80% of the time. It did on US
   routes (79.8%), but only 70.7% on Australian ones.
@@ -22,6 +24,8 @@ its 95% range runs from 0.46 points worse than 83% to 1.71 points better.
   for 83%. Most of the other distances in that test are approximate.
 - **It misses very empty airlines.** Nauru Airlines was 44% full; the model said 83%.
 - The 8.27 comes after trying about 25 setups on the same airlines, so it is probably slightly flattering.
+- Some of the US gain comes from sister airlines and shared routes. Also hiding whole ownership groups (such as
+  Lufthansa and Swiss) gave 8.39; also hiding the tested routes gave 8.34. Both still beat 9.19.
 - It predicts a typical flight in a month, not one flight on one day, and ignores cargo's share of pollution.
 
 ## How it works
@@ -64,7 +68,8 @@ cp reference/iata_regional_load_factors.csv data/reference/
 
 The government revises its data, so a fresh download can shift the numbers slightly.
 The final test has [rules fixed beforehand](FINAL_TEST_RULES.md) and a [saved result](final_test_result.txt).
-Its input table was assembled by hand from Australian government files and is not in this repo.
+Its full input table is not in this repo, but [this list](reference/final_test_airlines.csv) gives each
+airline's result and links to the Australian government files behind it.
 
 ## Sources
 
