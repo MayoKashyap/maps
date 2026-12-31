@@ -1,0 +1,165 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor,tikz,enumitem,microtype,caption,needspace}
+\usepackage[hidelinks,pdftitle={How the Flight Fullness Predictor Works},pdfauthor={Mayur Kashyap}]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{main}{HTML}{0B6B4F}\definecolor{pale}{HTML}{EFF3F0}\definecolor{mid}{HTML}{B9C4BD}
+\setlist{itemsep=2pt,topsep=4pt}\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\title{\textbf{How the Flight Fullness Predictor Works}\\[4pt]\large The idea, the architecture, the model and how far to trust it}
+\author{Mayur Kashyap\\\small\url{https://github.com/MayoKashyap/maps}}\date{December 31, 2026}
+\begin{document}\maketitle
+
+\begin{abstract}\noindent
+Google Flights estimates each passenger's share of a flight's pollution. That share depends on how full the plane is.
+When Google has no data, it assumes 83\%. This project trains a model to guess better for airlines it has never seen.
+On 100 airlines flying US routes, each hidden while it was tested, the average miss fell from 9.19 to 8.27 percentage points.
+On 30 airlines flying Australian routes it fell from 11.92 to 11.37, a gap small enough to be luck.
+\end{abstract}
+
+\section{The idea}
+A plane burns nearly the same fuel however full it is, so its pollution is a fixed bill split between the passengers.
+Fewer passengers means a bigger share each. If $E$ is the whole flight's pollution, $s$ the number of seats and $L$ the
+fraction of seats filled, one passenger's share is
+\begin{equation} e=\frac{E}{s\,L}. \end{equation}
+Dividing our answer by Google's, $E$ and $s$ cancel, so only the fullness matters:
+\begin{equation}\label{eq:change} \text{change}=\frac{e_{\text{ours}}}{e_{\text{Google}}}-1=\frac{0.83}{L_{\text{ours}}}-1. \end{equation}
+A plane that is really 60\% full gives $0.83/0.60-1=+38\%$ per passenger. This is simplified, because Google also gives some
+of the pollution to cargo.
+
+\textbf{Words used here.} \emph{Load factor}: how full planes were. \emph{Model}: a program that learned a pattern from
+past examples. \emph{Feature}: one fact the model is given. \emph{API}: a program that waits for a question over the
+internet and sends back an answer.
+
+\section{The architecture}
+The project has two halves that meet at one file (Figure~\ref{fig:arch}). \textbf{Part A} runs on a laptop, learns from past
+flights and saves what it learned. \textbf{Part B} is the website, which only reads that saved file.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]},b/.style={draw,rounded corners=2pt,fill=white,align=left,minimum height=12mm,text width=27mm,inner sep=2mm}]
+\fill[pale,rounded corners=4pt](-1.8,1.6)rectangle(14.1,-3.15);\node[anchor=west,font=\small\bfseries]at(-1.6,1.2){Part A: training, on a laptop};
+\node[b](d)at(0,0){\textbf{Flight data}\\US T-100\\1.65M rows};\node[b,right=8mm of d](c){\textbf{Clean}\\\file{clean.py}\\521,651 rows};
+\node[b,right=8mm of c](t){\textbf{Train, test}\\\file{train.py}\\airlines hidden};\node[b,right=8mm of t](f){\textbf{Final test}\\\file{final\_test.py}\\run once};
+\node[b,below=6mm of c](a){\textbf{Airline facts}\\\file{facts.py}};
+\node[b,draw=main,fill=main,text=white,text width=34mm](m)at(8.2,-4.3){\textbf{model.joblib}\\the saved model};
+\fill[pale,rounded corners=4pt](-1.8,-5.45)rectangle(14.1,-8.2);\node[anchor=west,font=\small\bfseries]at(-1.6,-5.85){Part B: website, when someone visits};
+\node[b](v)at(0,-7.1){\textbf{Visitor}\\picks a flight};\node[b,right=8mm of v](w){\textbf{Web page}\\\file{index.html}};
+\node[b,right=8mm of w](p){\textbf{API}\\\file{api.py}};\node[b,right=8mm of p](q){\textbf{Airports}\\\file{places.json}};
+\draw[->](d)--(c);\draw[->](c)--(t);\draw[->](t)--(f);\draw[->](a.east)-|([xshift=-8mm]t.south);
+\draw[->](t.south)--(t.south|-m.north);\draw[->](p.north|-m.south)--(p.north);\draw[<->](v)--(w);\draw[<->](w)--(p);\draw[->](q)--(p);
+\end{tikzpicture}
+\caption{How the pieces connect. Arrows show which way information moves.}\label{fig:arch}
+\end{figure}
+
+This split keeps the website quick, since training happens once and answering takes a few thousandths of a second. It also
+means a broken website cannot harm the model. The model is one file and the page is one screen, so there is no database.
+
+\begin{table}[ht]\centering\small\caption{What each file does.}
+\begin{tabularx}{\textwidth}{@{}lY@{}}\toprule File & Job\\\midrule
+\file{download\_t100.py} & Gets the flight data from the US government site\\
+\file{clean.py}, \file{prepare.py} & Tidy it into one row per airline, route and month\\
+\file{score.py} & Measures how far off a guess is\\
+\file{step3.py}, \file{experiments.py} & The first models, then the setups that were compared\\
+\file{facts.py} & Each airline's home region and sister airlines\\
+\file{train.py} & Tests the chosen model, trains it on everything and saves it\\
+\file{final\_test.py} & The one-time test on airlines outside the US data\\
+\file{make\_places.py} & Builds the airport and country list for the website\\
+\file{api.py}, \file{index.html} & The website\\\bottomrule\end{tabularx}\end{table}
+
+\section{Part A: from raw data to a saved model}
+\subsection{Data and cleaning}
+T-100 is the US government's record of flights within, to and from the US. Each row is a monthly total, not a single flight.
+The model uses 36 full months, 2023 to 2025. Cleaning turns 1,650,623 raw rows into 521,651, covering 137 airlines:
+\begin{enumerate}
+\item Keep scheduled flights on passenger planes, and drop impossible rows, such as more passengers than seats.
+\item Add up what is left into one row per airline, route and month.
+\item Drop rows with fewer than 4 flights, or planes averaging under 30 seats.
+\item Drop airlines with fewer than 20,000 seats in total.
+\end{enumerate}
+
+\subsection{Measuring fullness}
+Add up all the people and all the seats first, then divide. For flights $i$ with $p_i$ passengers and $s_i$ seats,
+\begin{equation} L=\frac{\sum_i p_i}{\sum_i s_i}. \end{equation}
+With 10 of 50 seats filled on one flight and 285 of 300 on another, $L=295/350=84\%$. Averaging 20\% and 95\% would wrongly
+give 57.5\%, because it counts both planes equally.
+
+\subsection{The six features}
+The model is given the \textbf{distance}, \textbf{plane size}, \textbf{month}, whether the flight is \textbf{domestic}, whether
+it is flying \textbf{towards the airline's home country}, away from it or neither, and \textbf{how full airlines from that region
+usually are}, from the trade group IATA. Budget airline, holiday route and airport latitude were also tried, but none helped by
+more than luck could explain.
+
+\subsection{How it learns: gradient boosting}
+Start with one guess for every flight and see where it is wrong. Build a small flowchart of yes/no questions, called a
+\emph{tree}, that predicts those mistakes. Add a small part of its answer to the guess, then repeat on the mistakes that remain:
+\begin{equation} F_m(x)=F_{m-1}(x)+\eta\,h_m(x),\qquad \eta=0.08,\quad m=1,\dots,100. \end{equation}
+$F_m$ is the guess after $m$ rounds, $x$ is the six features, $h_m$ is the new tree (up to 32 end points) and $\eta$ is how much
+of each correction to accept. Small steps stop odd flights from throwing the model off. Big airlines are also turned down a
+little in training, so a few giants do not drown out the rest.
+
+\subsection{The range}
+Two more models learn a low and a high end, using a lopsided penalty on the miss $u=L-\hat L$, where $\hat L$ is the guess:
+\begin{equation} \rho_q(u)=\begin{cases} q\,u & u\ge 0\\ (q-1)\,u & u<0\end{cases}\qquad q=0.1\text{ (low)},\;0.9\text{ (high)}. \end{equation}
+At $q=0.1$, guessing too high costs nine times more than guessing too low, so the model learns to guess low. On hidden airlines
+the range came out too narrow, so it was widened by 1.9 points on each side. A typical range is about 29 points wide.
+
+\section{How it was tested}
+\textbf{The score} is the average miss, with bigger flights counting for more (a seat-weighted mean absolute error):
+\begin{equation} \text{average miss}=\frac{\sum_i s_i\,\lvert L_i-\hat L_i\rvert}{\sum_i s_i}. \end{equation}
+
+\textbf{Whole airlines are hidden.} Google's gap is airlines with no data, so the test has to look like that. The airlines are
+split into 10 groups, and each group is guessed by a model trained on the other nine. Brands with several codes, such as Norse,
+stay together. Splitting rows at random instead makes the early model look better, 7.95 instead of 8.81, but that number is fake:
+the model has already seen other rows from the airlines it is being tested on.
+
+\textbf{The final test was run for real once.} It used airlines from Australian government tables that never appear in the US data.
+The scoring rules were saved first, then the model was locked and its digital fingerprint recorded, and only then was it scored.
+The model has not been changed since.
+
+\section{Results, and how far to trust them}
+\begin{table}[ht]\centering\small\caption{Average miss in percentage points. Lower is better.}
+\begin{tabular}{@{}lrrrr@{}}\toprule Test & Google's 83\% & Regional average & This model & Truth inside range\\\midrule
+100 airlines, US routes & 9.19 & 9.20 & \textbf{8.27} & 79.8\%\\
+30 airlines, Australian routes & 11.92 & 12.13 & \textbf{11.37} & 70.7\%\\\bottomrule\end{tabular}\end{table}
+\begin{itemize}
+\item \textbf{The US gain is steady, but the 10\% goal is not proven.} The gain stayed positive when the airlines were re-picked
+2,000 times. It was 10.0\% in the main test and 9.7\% when repeated with more shuffles.
+\item \textbf{The Australian win could be luck.} Its 95\% range runs from 0.46 points worse to 1.71 points better.
+\item \textbf{The range is too narrow outside the US.} It should hold the truth about 80\% of the time.
+\item \textbf{The evidence is weakest where it matters most.} Google already uses this US data, plus a paid source for other
+airlines. Its 83\% applies to whatever is left.
+\item \textbf{Very empty airlines are missed.} Nauru Airlines was 44\% full, and the model said 83\%.
+\end{itemize}
+A separate AI agent re-ran the work and reproduced every headline number. It also found a bug that treated Puerto Rico and other
+US territories as foreign, which has been fixed.
+
+\Needspace{12\baselineskip}
+\section{Part B: what happens when someone presses the button}
+Example: New York (JFK) to London (LHR) in July, on a 290-seat plane, with a UK airline.
+\begin{enumerate}
+\item \textbf{The page asks.} JavaScript in \file{index.html} sends the choices to the API's \file{/predict} address.
+\item \textbf{The API checks.} A made-up airport, month 13 or a plane with 0 seats gets a clear error, not a guess.
+\item \textbf{The API fills in the rest.} It works out the distance (3,442 miles) and that the flight is international. The
+airline's home country gives the region (Europe) and the direction (towards home).
+\item \textbf{The model guesses} 84.5\% full, probably between 69.8\% and 94.5\%.
+\item \textbf{The API works out the pollution change} with Equation~\eqref{eq:change}: $0.83/0.845-1\approx-2\%$ per passenger.
+The page then shows Google's 83\%, our guess with its range, and the change.
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\section{Running it, and what is left}
+With Python 3.13, from the project folder, then open \url{http://localhost:8000}:
+\begin{verbatim}
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/uvicorn api:app --port 8000
+\end{verbatim}
+The site is not online yet. The included \file{Dockerfile} has not been tested, the page has not been tried on a real phone or by
+a friend, and the note to Google is drafted but not sent.
+
+\textbf{Sources.} US Department of Transportation T-100 (training and main test); BITRE, Australian government (final test);
+IATA full-year releases (regional averages); OurAirports (airport locations); Google's Travel Impact Model repository (the 83\%
+fallback, confirmed December 31, 2026).
+\end{document}
